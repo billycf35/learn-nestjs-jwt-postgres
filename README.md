@@ -29,7 +29,7 @@ A NestJS application with PostgreSQL database and JWT authentication implementat
 
 ```bash
 # Clone the repository
-git clone https://github.com/billycf35/learn-nestjs-jwt-postgres
+git clone https://github.com/billycf35/nest-jwt
 cd nest-jwt
 
 # Install dependencies

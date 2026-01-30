@@ -10,9 +10,9 @@ export class UserService {
         private userRepository: Repository<User>,
     ) { }
 
-    async create(email: string, password: string): Promise<User> {
+    async create(fullName: string, username: string, email: string, password: string): Promise<User> {
         const user = this.userRepository.create(
-            { email, password }
+            { fullName, username, email, password }
         )
         return this.userRepository.save(user)
     }
@@ -30,10 +30,12 @@ export class UserService {
         return this.userRepository.findOneBy({ email })
     }
 
-    async update(id: number, email: string, password: string): Promise<User | null> {
+    async update(id: number, fullName: string, username: string, email: string, password: string): Promise<User | null> {
         await this.userRepository.update(
             id,
             {
+                fullName,
+                username,
                 email,
                 password
             }

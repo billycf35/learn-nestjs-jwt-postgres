@@ -10,9 +10,14 @@ export class AuthService {
         private jwtService: JwtService
     ) { }
 
-    async register(email: string, password: string) {
+    async register(
+        fullName: string,
+        username: string,
+        email: string,
+        password: string
+    ) {
         const hashedPassword = await bcrypt.hash(password, 10)
-        const user = await this.userService.create(email, hashedPassword)
+        const user = await this.userService.create(fullName, username, email, hashedPassword)
 
         const { password: _, ...result } = user
         return result

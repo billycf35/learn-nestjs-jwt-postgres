@@ -19,10 +19,14 @@ export class UserController {
 
     @Post()
     create(@Body() body: {
+        fullName: string
+        username: string
         email: string
         password: string
     }) {
         return this.userService.create(
+            body.fullName,
+            body.username,
             body.email,
             body.password
         )
@@ -43,12 +47,16 @@ export class UserController {
     update(
         @Param('id') id: string,
         @Body() body: {
+            fullName: string
+            username: string
             email: string
             password: string
         }
     ) {
         return this.userService.update(
             +id,
+            body.fullName,
+            body.username,
             body.email,
             body.password
         )

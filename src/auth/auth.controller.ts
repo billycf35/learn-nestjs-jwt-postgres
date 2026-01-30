@@ -13,10 +13,14 @@ export class AuthController {
 
     @Post('register')
     register(@Body() body: {
+        fullName: string
+        username: string
         email: string
         password: string
     }) {
         return this.authService.register(
+            body.fullName,
+            body.username,
             body.email,
             body.password
         )
